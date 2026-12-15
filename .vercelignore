@@ -1,0 +1,10 @@
+/.vercel
+/scripts
+/content-automation
+/tmp_*
+/tmp-*
+*.xlsx
+**/.wrangler/
+**/.tmp-*
+/README.md
+/.git
