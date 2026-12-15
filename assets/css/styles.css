@@ -1,4 +1,7 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap&subset=cyrillic,cyrillic-ext");
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("../fonts/cormorant-cyr.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("../fonts/cormorant-lat.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/montserrat-cyr.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/montserrat-lat.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 :root {
   --bg: #f5efe6;
@@ -1289,7 +1292,7 @@ body.modal-open {
   padding: 1rem 1.6rem 1.15rem;
   background:
     linear-gradient(rgba(255,255,255,0.56), rgba(255,255,255,0.56)),
-    url("../img/back_design.jpg") center/cover no-repeat;
+    url("../img/back_design.webp") center/cover no-repeat;
   border-top: 1px solid rgba(185, 154, 96, 0.18);
   text-decoration: none;
 }
@@ -3510,3 +3513,156 @@ body.modal-open {
 }
 
 
+
+/* ==========================================================================
+   2026-12 cleanup layer: calmer sizes, tidy illustrations, new components.
+   Kept at the end so it wins over the older rules above.
+   ========================================================================== */
+
+/* Header: fits on laptops and tablets */
+.brand-copy .brand-subtitle { font-size: 0.62rem; }
+@media (min-width: 960px) and (max-width: 1279px) {
+  .header-phone { display: none !important; }
+  .site-nav ul { gap: 1rem; }
+  .site-nav a { font-size: 0.78rem; letter-spacing: 0.08em; }
+}
+.brand-title, .brand-subtitle { white-space: nowrap; }
+
+/* Hero */
+.hero-copy h1,
+.hero-title-main {
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  line-height: 1.08;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+.hero-intro-main { max-width: 56ch; }
+.hero-note-main { font-size: 0.92rem; margin: 0.6rem 0 0; }
+.trust-line { list-style: none; padding: 0; margin: 1.1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.trust-line .trust-pill { margin: 0; }
+.hero-copy .trust-pill:last-child { width: auto; }
+.hero-side .hero-photo { max-width: 420px; justify-self: end; }
+.hero-side .hero-photo img { aspect-ratio: 533 / 800; height: auto; max-height: 560px; object-fit: cover; object-position: center top; }
+
+/* Section heads with one small illustration on the side */
+.section-head-visual { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2rem; }
+.section-head-visual .section-illustration { width: 9.5rem; max-width: 9.5rem; margin: 0; }
+.section-head-visual .section-illustration img { width: 100%; height: auto; aspect-ratio: 480 / 715; object-fit: cover; border-radius: 1rem; }
+
+/* Headings: readable, not giant */
+.section-head h2 { font-size: clamp(1.9rem, 3.2vw, 2.7rem); line-height: 1.1; text-wrap: balance; }
+.section { padding: 3.25rem 0; }
+.section-sm { padding: 1.5rem 0; }
+.section-title-sm { font-family: var(--font-display); font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 600; margin: 0 0 1rem; }
+
+/* Steps as a clean numbered list */
+ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: process; }
+ol.steps > li { width: auto; }
+@media (min-width: 960px) {
+  ol.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; gap: 1rem; }
+  ol.steps > li { padding: 3rem 1.2rem 1.2rem; }
+  ol.steps > li::before { top: 1.1rem; left: 1.2rem; font-family: var(--font-display); font-size: 1.6rem; }
+}
+
+/* Stats row */
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+.stat { padding: 0.75rem 0.8rem; }
+.stat strong { font-size: 1.6rem; line-height: 1; }
+.stat span { font-size: 0.82rem; line-height: 1.3; display: block; margin-top: 0.25rem; }
+.stats + .checklist { margin-top: 1rem; }
+
+/* Services: tag, topic chips, price list */
+.service-tag { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; }
+.service-featured { max-width: 760px; margin-inline: auto; }
+.service-featured h2, .service-featured h3 { margin: 0 0 0.2rem; }
+.service-group-block { margin-top: 2rem; }
+.service-group-head h3 { font-size: 1.05rem; margin: 0 0 0.8rem; }
+.topic-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.topic-link { display: inline-flex; align-items: center; padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.75); font-weight: 600; font-size: 0.92rem; color: var(--primary); transition: border-color .18s ease, background .18s ease; }
+.topic-link:hover, .topic-link:focus-visible { border-color: var(--accent); background: #fff; }
+.price-list { display: grid; border: 1px solid var(--line); border-radius: var(--radius-sm); background: rgba(255, 255, 255, 0.78); overflow: hidden; }
+.price-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.95rem 1.2rem; border-top: 1px solid var(--line); transition: background .18s ease; }
+.price-row:first-child { border-top: 0; }
+.price-row:hover, .price-row:focus-visible { background: #fff; }
+.price-row-name { display: grid; gap: 0.15rem; font-weight: 600; }
+.price-row-name .muted { font-weight: 400; font-size: 0.88rem; }
+.price-row-price { font-weight: 700; color: var(--primary); white-space: nowrap; }
+.text-link { color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
+.topic-card { display: grid; gap: 0.4rem; align-content: start; transition: transform .18s ease, box-shadow .18s ease; }
+.topic-card h3 { margin: 0; }
+.topic-card:hover { transform: translateY(-2px); }
+
+/* Service page hero with price card */
+.service-hero { display: grid; gap: 1.5rem; padding: clamp(1.25rem, 3vw, 2.25rem); align-items: center; }
+.service-hero h1 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.08; margin: 0 0 0.8rem; text-wrap: balance; }
+.service-hero .lead { margin: 0; }
+.service-price-card { position: relative; z-index: 1; display: grid; gap: 0.45rem; justify-items: start; padding: 1.25rem; border-radius: var(--radius-sm); background: #fff; border: 1px solid var(--line); }
+.service-price-note { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-soft); }
+.service-price { font-size: 1.6rem; color: var(--primary); line-height: 1.15; }
+.service-price-sub { font-size: 0.85rem; color: var(--text-soft); }
+.service-price-card .button { width: 100%; }
+@media (min-width: 860px) {
+  .service-hero { grid-template-columns: minmax(0, 1fr) 300px; }
+}
+.service-how p { margin: 0; }
+.testimonial-static-grid { gap: 1rem; }
+.testimonial-card-static { min-height: 0 !important; }
+.testimonial-card-static p { margin-top: 0; }
+.service-hero h1 { font-family: var(--font-display); font-weight: 600; }
+
+/* Footer brand always visible */
+.site-footer .brand-title { display: grid; gap: 0.2rem; color: var(--text); font-size: 1.05rem; }
+.footer-note { font-size: 0.78rem; opacity: 0.85; }
+.meta-note { font-size: 0.82rem; margin-top: 0.9rem; }
+
+/* Sticky offer: appears after the first screen, compact, closable everywhere */
+.sticky-offer { opacity: 0; transform: translate3d(0, 120%, 0); pointer-events: none; transition: opacity .3s ease, transform .3s ease; }
+.sticky-offer.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+.sticky-offer.is-dismissed { opacity: 0; transform: translate3d(0, 120%, 0); pointer-events: none; }
+.sticky-offer-close { display: inline-flex !important; align-items: center; justify-content: center; z-index: 2; }
+
+/* Mobile */
+@media (max-width: 719px) {
+  .section { padding: 2.4rem 0; }
+  .hero-copy { display: flex; flex-direction: column; }
+  .hero-badge-main { order: 1; }
+  .hero-title-main { order: 2; font-size: clamp(1.75rem, 8vw, 2.15rem); max-width: none; }
+  .hero-photo-mobile { order: 3; width: 100%; margin: 0.4rem 0 0.9rem; aspect-ratio: 4 / 3.4; }
+  .hero-photo-mobile img { object-position: center 18%; border-radius: 1.2rem; }
+  .hero-intro-main { order: 4; }
+  .hero-cta-main { order: 5; }
+  .hero-note-main { order: 6; text-align: center; }
+  .hero-trust-main { order: 7; justify-content: center; }
+
+  /* Illustrations: decoration only, never a full screen */
+  .section-head-visual { display: block; }
+  .section-head-visual .section-illustration { display: none; }
+  .section-head-visual > .section-head-copy { margin-top: 0; }
+
+  .section-head h2 { font-size: clamp(1.6rem, 7vw, 2rem); }
+  .stats { gap: 0.4rem; }
+  .stat { padding: 0.6rem; }
+  .stat strong { font-size: 1.35rem; }
+  .stat span { font-size: 0.74rem; }
+
+  .price-row { padding: 0.85rem 1rem; align-items: flex-start; }
+  .service-hero { padding: 1.1rem; }
+
+  .sticky-offer { left: 0.6rem; right: 0.6rem; bottom: 0.6rem; }
+  .sticky-offer-link { padding: 0.6rem 2.4rem 0.65rem 0.85rem; gap: 0.1rem; }
+  .sticky-offer-kicker, .sticky-offer-price { display: none; }
+  .sticky-offer-title { font-size: 1rem; }
+  .sticky-offer-cta { font-size: 0.72rem; padding: 0.3rem 0.6rem; }
+  .sticky-offer-close { top: 50%; transform: translateY(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+.contact-request-form__consent { font-size: 0.78rem; line-height: 1.45; color: var(--text-soft); margin: 0.2rem 0 0; }
+.contact-request-form__consent a { text-decoration: underline; }
+.footer-privacy { font-size: 0.82rem; text-decoration: underline; text-underline-offset: 0.2em; }
+.article-prose h1, .about-article h1 { font-family: var(--font-display); font-weight: 600; line-height: 1.08; text-wrap: balance; }
+@media (max-width: 719px) {
+  .article-prose h1, .about-article h1 { font-size: clamp(1.8rem, 8vw, 2.2rem); }
+}

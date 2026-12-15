@@ -65,7 +65,7 @@ module.exports = createFeedHandler({
   breadcrumb: "Прогнозы",
   title: "Прогнозы Ники Литвиновой — ежедневные, недельные и месячные ориентиры",
   description: "На одной странице собраны все опубликованные прогнозы Ники Литвиновой: ежедневные ориентиры, недельные разборы и месячные астрологические акценты.",
-  heroImage: "/assets/img/sChEP.jpg?v=20260504-opt1",
+  heroImage: "/assets/img/sChEP.webp",
   heroPosition: "50% 20%",
   heroClass: "feed-hero-visual--wide",
   heroHeading: "Все опубликованные прогнозы — в одном месте",

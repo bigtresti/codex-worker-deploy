@@ -131,15 +131,14 @@ function renderPage(partition, config) {
   <meta property="og:url" content="${SITE_ORIGIN}${config.path}">
   <meta property="og:title" content="${escapeHtml(config.title)}">
   <meta property="og:description" content="${escapeHtml(config.description)}">
-  <meta property="og:image" content="${SITE_ORIGIN}/assets/img/og-social-20260406-v2.png">
+  <meta property="og:image" content="${SITE_ORIGIN}/assets/img/og-social.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="${SITE_ORIGIN}/assets/img/og-social-20260406-v2.png">
+  <meta name="twitter:image" content="${SITE_ORIGIN}/assets/img/og-social.jpg">
   <meta name="theme-color" content="#3147a8">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap&subset=cyrillic,cyrillic-ext" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20260505-r14">
-  <script defer src="/assets/js/site.js?v=20261215-monthly-offer"></script>
+  <link rel="preload" href="/assets/fonts/montserrat-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/cormorant-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261215-r1">
+  <script defer src="/assets/js/site.js?v=20261215-r1"></script>
   <script type="application/ld+json">${renderCollectionJson(config)}</script>
   ${itemListJson ? `<script type="application/ld+json">${itemListJson}</script>` : ""}
     <!-- Google Tag Manager -->
@@ -176,7 +175,7 @@ function renderPage(partition, config) {
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/" aria-label="Ника Литвинова — главная">
-        <img src="/assets/img/logo.jpg?v=20260401-2" alt="Логотип Ники Литвиновой">
+        <img width="160" height="160" src="/assets/img/logo.webp" alt="Логотип Ники Литвиновой">
         <span class="brand-copy"><span class="brand-title">Ника Литвинова</span><h2 class="brand-subtitle">Астролог онлайн</h2></span>
       </a>
       <button class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="site-nav">
@@ -184,7 +183,7 @@ function renderPage(partition, config) {
       </button>
       <nav class="site-nav" id="site-nav" data-nav aria-label="Основная навигация">
         <ul>
-          <li><a href="/">Главная</a></li>
+          
           <li><a href="/about.html">Обо мне</a></li>
           <li><a href="/services.html">Услуги</a></li>
           <li><a href="/blog.html"${config.path === "/blog.html" ? ' aria-current="page"' : ""}>Блог</a></li>
@@ -226,8 +225,8 @@ function renderPage(partition, config) {
         <h3>Контакты астролога онлайн</h3>
         <a href="tel:+79153315250">+7 915 331-52-50</a>
         <a href="${TELEGRAM_URL}" target="_blank" rel="noopener">Telegram @NLitva9</a>
-        <a href="https://instagram.com/litvinova317" target="_blank" rel="noopener">Instagram @litvinova317</a>
-        <span class="footer-meta">© <span data-current-year></span> Ника Литвинова</span>
+        <a href="https://instagram.com/litvinova317" target="_blank" rel="noopener">Instagram* @litvinova317</a>
+        <span class="footer-meta footer-note">* Instagram принадлежит Meta, признанной экстремистской и запрещённой в РФ</span><a class="footer-privacy" href="privacy.html">Политика конфиденциальности</a><span class="footer-meta">© <span data-current-year></span> Ника Литвинова</span>
       </div>
     </div>
   </footer>
@@ -240,7 +239,9 @@ function renderTextHero(config) {
       <div class="container">
         <nav class="breadcrumbs" aria-label="Хлебные крошки">
           <ol>
+            
             <li><a href="/">Главная</a></li>
+            
             <li>${escapeHtml(config.breadcrumb)}</li>
           </ol>
         </nav>
@@ -262,7 +263,9 @@ function renderIllustratedHero(config) {
       <div class="container">
         <nav class="breadcrumbs" aria-label="Хлебные крошки">
           <ol>
+            
             <li><a href="/">Главная</a></li>
+            
             <li>${escapeHtml(config.breadcrumb)}</li>
           </ol>
         </nav>
@@ -405,7 +408,7 @@ function renderCollectionJson(config) {
       "@type": "Person",
       name: "Ника Литвинова",
       jobTitle: "Астролог",
-      image: `${SITE_ORIGIN}/assets/img/og-social-20260406-v2.png`,
+      image: `${SITE_ORIGIN}/assets/img/og-social.jpg`,
     },
   });
 }

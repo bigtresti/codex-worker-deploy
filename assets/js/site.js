@@ -674,6 +674,14 @@
     };
     updateOfferDeadline();
     document.body.appendChild(stickyOffer);
+    const revealStickyOffer = () => {
+      if (window.scrollY > window.innerHeight * 0.9) {
+        stickyOffer.classList.add("is-visible");
+        window.removeEventListener("scroll", revealStickyOffer);
+      }
+    };
+    window.addEventListener("scroll", revealStickyOffer, { passive: true });
+    revealStickyOffer();
     window.setInterval(updateOfferDeadline, 60_000);
     document.addEventListener("visibilitychange", updateOfferDeadline);
 
